@@ -36,7 +36,8 @@ void insert_Head(LList *L, SV x) {
     if (emptyList(*L)) {
         L->pHead = pp;
         L->pTail = pp;
-    } else {
+    } 
+	else {
         pp->link = L->pHead;
         L->pHead = pp;
     }
@@ -50,7 +51,8 @@ void insert_Tail(LList *L, SV x) {
     if (emptyList(*L)) {
         L->pHead = pp;
         L->pTail = pp;
-    } else {
+    } 
+	else {
         L->pTail->link = pp;
         L->pTail = pp;
     }
@@ -216,6 +218,7 @@ int main() {
                 nhap(&x);
                 if (x.masv > 0)
                     insert_Head(&L, x);
+                    in(x);
                 break;
 
             case 2:
@@ -223,6 +226,7 @@ int main() {
                 nhap(&x);
                 if (x.masv > 0)
                     insert_Tail(&L, x);
+                    in(x);
                 break;
 
             case 3:
@@ -236,6 +240,7 @@ int main() {
                     nhap(&x);
                     if (x.masv > 0)
                         insert_After(&L, q, x);
+                        in(x);
                 }
                 break;
 
@@ -244,6 +249,7 @@ int main() {
                 nhap(&x);
                 if (x.masv > 0)
                     chen_tang(&L, x);
+                    in(x);
                 break;
 
             case 5:

@@ -31,6 +31,10 @@ int emptyList(LList L) {
 
 void insert_Head(LList *L, SV x) {
     Node *pp = (Node *)malloc(sizeof(Node));
+    if (pp == NULL) {
+        printf("Khong du bo nho!\n");
+        return;
+    }
     pp->infor = x;
     if (emptyList(*L)) {
         L->pHead = pp;
@@ -46,6 +50,10 @@ void insert_Head(LList *L, SV x) {
 
 void insert_Tail(LList *L, SV x) {
     Node *pp = (Node *)malloc(sizeof(Node));
+    if (pp == NULL) {
+        printf("Khong du bo nho!\n");
+        return;
+    }
     pp->infor = x;
     if (emptyList(*L)) {
         L->pHead = pp;
@@ -62,6 +70,10 @@ void insert_Tail(LList *L, SV x) {
 void insert_After(LList *L, Node *q, SV x) {
     if (NULL == q) return;
     Node *pp = (Node *)malloc(sizeof(Node));
+    if (pp == NULL) {
+        printf("Khong du bo nho!\n");
+        return;
+    }
     pp->infor = x;
     pp->link = q->link;
     q->link = pp;
@@ -123,19 +135,20 @@ void del_After(LList *L, Node *q) {
     L->ssv--;
 }
 
-void del_K(LList *L, char K[30]) {
-    if (emptyList(*L)) return; // Sua: tranh crash khi rong
+int del_K(LList *L, char K[30]) {
+    if (emptyList(*L)) return 0;
     Node *pp = L->pHead;
     Node *q = L->pTail;
     do {
         if (strstr(pp->infor.Hten, K) != NULL) {
             if (pp == L->pHead) del_Head(L);
             else del_After(L, q);
-            return;
+            return 1;
         }
         q = pp;
         pp = pp->link;
-    } while (pp != L->pHead); // Sua: tranh vong lap vo han
+    } while (pp != L->pHead);
+    return 0;
 }
 
 void freeList(LList *L) {
@@ -212,16 +225,19 @@ void processListhead(LList L) {
     } while (pp != L.pHead);
 }
 
+void inNguoc(Node *p, Node *pHead) {
+    if (p->link != pHead) {
+        inNguoc(p->link, pHead);
+    }
+    printf("Ma SV: %d - Ho ten: %s\n", p->infor.masv, p->infor.Hten);
+}
+
 void processListtail(LList L) {
     if (emptyList(L)) {
         printf("Danh sach rong!\n");
         return;
     }
-    Node *pp = L.pTail;
-    do {
-        printf("Ma SV: %d - Ho ten: %s\n", pp->infor.masv, pp->infor.Hten);
-        pp = pp->link;
-    } while (pp != L.pTail);
+    inNguoc(L.pHead, L.pHead);
 }
 
 int main() {
@@ -332,14 +348,16 @@ int main() {
                 }
                 break;
 
-            case 9: {
-                char K[30];
-                printf("Moi ban nhap ten/tu khoa sv can tim va xoa: ");
-                scanf(" %29[^\n]", K);
-                del_K(&L, K);
-                printf("Da xu ly xoa (neu tim thay ten chua '%s').\n", K);
-                break;
-            }
+            case 9:
+			    char K[30];
+			    printf("Moi ban nhap ten/tu khoa sv can tim va xoa: ");
+			    scanf(" %29[^\n]", K);
+			    if (del_K(&L, K)) {
+			        printf("Da xoa thanh cong sv co ten chua '%s'.\n", K);
+			    } else {
+			        printf("Khong tim thay sv nao co ten chua '%s'!\n", K);
+			    }
+			    break;
 
             case 10:
                 printf("Thong tin sv da luu (tu dau):\n");
